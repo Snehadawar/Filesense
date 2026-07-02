@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  /* True Black and Deep Grays */
+  --color-background: #000000;
+  --color-foreground: #ffffff;
+  
+  --color-muted: #111111; 
+  --color-muted-foreground: #888888;
+
+  --color-border: #222222;
+  --color-input: #222222;
+  --color-ring: #a855f7; /* Purple-500 */
+
+  --color-card: #0a0a0a;
+  --color-card-foreground: #ffffff;
+  
+  /* Pop Purple */
+  --color-primary: #a855f7; /* Purple-500 */
+  --color-primary-foreground: #ffffff;
+
+  /* Pop Green */
+  --color-secondary: #22c55e; /* Green-500 */
+  --color-secondary-foreground: #000000;
+
+  --color-accent: #111111;
+  --color-accent-foreground: #ffffff;
+
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #ffffff;
+
+  --radius-lg: 0.75rem;
+  --radius-md: 0.5rem;
+  --radius-sm: 0.25rem;
+}
+
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    border-color: var(--color-border);
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}

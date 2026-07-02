@@ -1,0 +1,62 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Upload {
+  id              String   @id @default(uuid())
+  emailId         String
+  sender          String
+  subject         String
+  oldFilename     String
+  newFilename     String
+  documentType    String?
+  company         String?
+  department      String?
+  project         String?
+  category        String?
+  folder          String?
+  tags            String?  // JSON string
+  confidence      Float?
+  storageUrl      String?
+  fileHash        String?
+  reasoning       String?
+  status          String   @default("Pending") // Pending, Analyzing, Ready, Uploading, Completed, Failed
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  // Relations
+  metadata        DocumentMetadata?
+  activityLogs    ActivityLog[]
+}
+
+model DocumentMetadata {
+  id                    String   @id @default(uuid())
+  uploadId              String   @unique
+  upload                Upload   @relation(fields: [uploadId], references: [id], onDelete: Cascade)
+  normalizedCompany     String?
+  normalizedTags        String?  // JSON string
+  normalizedFilename    String?
+}
+
+model ActivityLog {
+  id          String   @id @default(uuid())
+  uploadId    String
+  upload      Upload   @relation(fields: [uploadId], references: [id], onDelete: Cascade)
+  action      String   // Analyzed, Filename Generated, User Edited Filename, Duplicate Detected, Upload Started, Upload Completed, Upload Failed, Storage Location Generated
+  details     String?  // JSON string of any extra info
+  timestamp   DateTime @default(now())
+}
+
+model Setting {
+  id    String @id
+  value String // JSON string
+}

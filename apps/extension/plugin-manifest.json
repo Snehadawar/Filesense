@@ -1,0 +1,26 @@
+{
+  "pluginName": "FileSense",
+  "description": "Enterprise Document Intelligence Engine",
+  "version": "1.0.0",
+  "author": "Your Startup",
+  "service": "MAIL",
+  "modules": [
+    {
+      "type": "MAIL_EXTENSION",
+      "location": "MESSAGE_VIEW_RIGHT_PANEL",
+      "url": "http://localhost:5173",
+      "icon": "icon.png",
+      "name": "FileSense"
+    }
+  ],
+  "permissions": [
+    "mail.message.read",
+    "mail.attachment.read"
+  ],
+  "host": [
+    "mail.zoho.com",
+    "mail.zoho.eu",
+    "mail.zoho.in",
+    "mail.zoho.com.au"
+  ]
+}
